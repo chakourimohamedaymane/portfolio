@@ -1,0 +1,77 @@
+@import 'tailwindcss';
+
+
+:root {
+  --bg: #070b14;        /* fond */
+  --surface: #0d1424;   /* cartes */
+  --line: #1d2942;      /* bordures */
+  --text: #e8eefb;      /* texte */
+  --muted: #97a6c3;     /* texte secondaire */
+  --accent: #22d3ee;    /* cyan */
+  --accent-2: #3b82f6;  /* bleu */
+  --on-accent: #04121a; /* texte fo9 cyan */
+}
+
+
+
+:root.light {
+  --bg: #f6f8fc;
+  --surface: #ffffff;
+  --line: #d9e0ee;
+  --text: #0c1425;
+  --muted: #4c5a76;
+  --accent: #0e7490;
+  --accent-2: #1d4ed8;
+  --on-accent: #ffffff;
+}
+
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-on-accent: var(--on-accent);
+  --font-display: 'Space Grotesk Variable', system-ui, sans-serif;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', monospace;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { background: var(--bg); color: var(--text); font-family: var(--font-sans); overflow-x: clip; }
+h1, h2, h3 { font-family: var(--font-display); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition duration-200 bg-accent text-on-accent hover:-translate-y-0.5;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition duration-200 border border-line text-text hover:border-accent hover:text-accent;
+  }
+  .btn-off {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold cursor-not-allowed border border-dashed border-line text-muted;
+  }
+  .card {
+    @apply rounded-2xl border border-line bg-surface transition duration-300;
+  }
+  .field {
+    @apply w-full rounded-xl border border-line bg-bg px-4 py-3 text-base text-text focus:border-accent;
+  }
+}
+
+.grid-bg {
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 60% 30%, #000 10%, transparent 70%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
